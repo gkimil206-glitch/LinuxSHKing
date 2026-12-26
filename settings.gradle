@@ -1,2 +1,20 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_PROJECT)
+    repositories {
+        google()
+        mavenCentral()
+        // Runtime Python dari Chaquopy
+        maven { url 'https://chaquo.com/maven' }
+    }
+}
+
 rootProject.name = "LinuxSHKing"
 include ':app'

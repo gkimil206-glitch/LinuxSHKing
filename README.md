@@ -31,7 +31,7 @@ Build APK debug (butuh Android SDK, NDK 26.1.10909125, CMake 3.22.1, JDK 17):
 ./gradlew :app:assembleDebug
 ```
 
-Jika belum ada `gradlew`, pasang Gradle 8.5 lalu jalankan `gradle :app:assembleDebug`. Di CI, ini sudah otomatis.
+Gradle wrapper dibuat otomatis oleh CI. Untuk build lokal, jalankan sekali `./scripts/bootstrap_gradle.sh` (butuh Gradle 8.2 terpasang), lalu `./gradlew :app:assembleDebug`.
 
 ## Terminal Linux
 
