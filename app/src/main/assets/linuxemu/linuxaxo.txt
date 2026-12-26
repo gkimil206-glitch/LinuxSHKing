@@ -1,0 +1,78 @@
+LinuxEmu (web) - panduan singkat
+
+ISI
+  linux.html      halaman utama (login, bilah atas, dock, desktop)
+  ubuntu.js       terminal, file manager, browser (gaya Ubuntu/UserLand)
+  linuxstyle.css  tampilan
+  linuxapp.js     login, jendela, keyboard, mouse, kursor
+  pekage.js       daftar aplikasi dan game (tambah game di sini)
+  linuxaxo.txt    panduan ini
+
+JALANKAN (di Android, lewat LinuxSHKing)
+  1. cd ~/maneh
+  2. unzip /sdcard/Download/linuxemu.zip      (atau cp -r linuxemu ~/maneh/)
+  3. npm start
+  4. Buka http://localhost:8080/linuxemu/linux.html di Chrome
+
+TAMPILAN (gaya UserLand/Ubuntu)
+  - Ikon di kiri desktop: Terminal, Firefox, Files, lalu game.
+  - Terminal memakai banner neofetch berwarna. Ketik neofetch untuk menampilkannya lagi.
+  - Files langsung terbuka di ~/Projects dengan menu bar, sidebar Places, dan status bar.
+  - Firefox hanya menampilkan halaman lokal (simulasi).
+  - Bilah judul jendela punya tombol tutup (×).
+
+APLIKASI
+  Terminal : prompt userland@localhost:~$. neofetch untuk banner. Perintah: help, ls [-l], cd, pwd, cat, tree -L 1,
+             echo, python3 <file.py> (hanya baris print("...")), apt-get install <paket>,
+             mkdir, touch, rm [-r], echo teks > berkas, clear, exit, whoami, uname, date.
+             Panah atas/bawah untuk riwayat.
+  Files    : jelajahi folder. Klik dua kali folder untuk masuk, tombol Naik untuk kembali.
+  Firefox  : hanya halaman lokal. Website internet tidak bisa dibuka di dalam LinuxEmu.
+  Games    : Ular, Pong, Tic-Tac-Toe, Tic-Tac-Toe Online.
+
+PENTING: INI SIMULASI, BUKAN LINUX SUNGGUHAN
+  Perintah dijalankan oleh kode JavaScript di browser, bukan oleh Linux. apt-get hanya memberi
+  jawaban tiruan, python3 hanya mencetak baris print sederhana, dan tidak ada Docker atau systemd.
+  Berkas yang dibuat disimpan di browser ini (localStorage) dan tidak ikut ke folder ~/maneh.
+  Untuk Linux sungguhan di HP gunakan perintah `linux` di LinuxSHKing (proot + rootfs Ubuntu/Alpine).
+
+KONTROL
+  Mouse     : klik ikon di desktop untuk membuka, seret judul jendela, klik kotak x untuk menutup
+  Keyboard  : tombol panah atau WASD untuk Ular, W/S dan panah atas/bawah untuk Pong
+  R         : main ulang setelah kalah (Ular) atau setelah selesai (Tic-Tac-Toe)
+
+LOGIN
+  - Akun disimpan di server, di folder home: ~/.linuxemu (berawalan titik, tidak bisa
+    dibuka dari browser). Sesi memakai cookie berumur satu tahun, jadi tetap masuk sampai Keluar,
+    juga setelah aplikasi dibuka ulang.
+  - Kata sandi disimpan sebagai hash SHA-256 bersama garam, tidak disimpan polos.
+  - Jika halaman dibuka tanpa server (misalnya dari berkas), login memakai penyimpanan browser.
+
+TAMBAH GAME (pekage.js)
+  LinuxPkg.add({
+    id: 'nama-unik', name: 'Nama Tampil', icon: '🎮', width: 320, height: 240,
+    init()              { return { ... }; },            // keadaan awal
+    update(state, input) { /* input.keys, input.click */ }, // satu langkah
+    draw(ctx, state, w, h) { /* gambar ke canvas */ }
+  });
+  Setelah ditambah, ikon muncul di desktop saat halaman dibuka.
+
+MULTIPLAYER
+  - Tic-Tac-Toe Online: dua pemain lewat jaringan. Buka halaman yang sama di dua perangkat atau
+    dua tab dengan room yang sama:
+        http://localhost:8080/linuxemu/linux.html?room=meja1
+    Pemain dengan id lebih kecil memegang X. Satu room hanya untuk dua pemain; pemain ketiga
+    ditolak dengan pesan "ruang penuh". Ganti nama room untuk meja lain.
+  - Pong dan Tic-Tac-Toe biasa tetap bisa dimainkan dua orang di satu perangkat.
+
+CATATAN
+  - Folder "linuxg" pada permintaan belum dibuat karena isinya belum jelas.
+  - Diuji ulang setelah tampilan baru: 24 tes shell, 30 tes game/login, dan uji browser
+    (Chromium headless): desktop, ikon, banner terminal, dan Files di ~/Projects tanpa error.
+  - Diuji: 24 tes shell (ubuntu.js), 30 tes game dan login (Node), tes server Java,
+    integrasi dua klien ke server Java sungguhan, dan uji browser sungguhan (Chromium headless):
+    daftar, terminal, file manager, dan sesi tetap masuk setelah reload.
+  - Diuji sebelumnya: 30 tes Node (login, aturan game, registri, permainan jaringan dengan bus pesan),
+    tes server Java (WebSocket RFC 6455, akun dan sesi, penyajian halaman), dan integrasi
+    dua klien ke server Java sungguhan.
+  - Tampilan di Chrome dan di HP belum diuji.

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinuxEmu</title>
+  <link rel="stylesheet" href="linuxstyle.css">
+</head>
+<body>
+  <div id="login" class="panel" hidden>
+    <h2>Masuk LinuxEmu</h2>
+    <input id="user" placeholder="Nama pengguna" autocomplete="username">
+    <input id="pass" type="password" placeholder="Kata sandi" autocomplete="current-password">
+    <div class="row">
+      <button id="btn-login">Masuk</button>
+      <button id="btn-register">Daftar</button>
+    </div>
+    <p id="login-msg" class="msg"></p>
+  </div>
+
+  <div id="topbar" hidden>
+    <span id="activities">Aktivitas</span>
+    <span id="clock"></span>
+    <span class="top-right"><span id="who-top"></span> <button id="btn-logout">Keluar</button></span>
+    <span id="who" hidden></span>
+  </div>
+
+  <div id="desktop" hidden>
+    <div id="wallpaper" aria-hidden="true">
+      <svg viewBox="0 0 100 100" width="150" height="150">
+        <polygon points="50,4 92,28 92,72 50,96 8,72 8,28" fill="#1d1d1d"/>
+        <path d="M50 22 C38 22 30 30 30 42 L30 74 C30 80 40 84 50 84 C60 84 70 80 70 74 L70 42 C70 30 62 22 50 22 Z" fill="#ffffff"/>
+        <path d="M50 22 L44 30 L56 30 Z" fill="#1d1d1d"/>
+        <path d="M40 48 Q50 56 60 48 L50 62 Z" fill="#f5b800"/>
+      </svg>
+    </div>
+    <nav id="icons" aria-label="Aplikasi di desktop"></nav>
+    <div id="windows"></div>
+  </div>
+
+  <div id="cursor" hidden></div>
+
+  <script src="linuxnet.js"></script>
+  <script src="pekage.js"></script>
+  <script src="ubuntu.js"></script>
+  <script src="linuxapp.js"></script>
+</body>
+</html>
