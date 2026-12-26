@@ -16,17 +16,13 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-
-      - name: Install toolchain
+      - name: Pasang toolchain
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends cmake gcc make
-
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-
       - name: Build
         run: cmake --build build --parallel
-
-      - name: Tes PTY (host)
+      - name: Tes PTY
         run: cd build && ctest --output-on-failure
 
   android-apk:
@@ -34,29 +30,22 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
-
-      - uses: android-actions/setup-android@v3
-
-      - name: Pasang NDK dan CMake
+      - name: Pasang platform, build-tools, CMake, dan NDK
         run: |
-          yes | sdkmanager --licenses > /dev/null
-          sdkmanager "cmake;3.22.1" "ndk;26.1.10909125" "platforms;android-34" "build-tools;34.0.0"
-
+          SDKM="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-34" "build-tools;34.0.0" "cmake;3.22.1" "ndk;26.1.10909125"
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.2"
-
-      - name: Buat Gradle wrapper otomatis
+      - name: Buat Gradle wrapper
         run: gradle wrapper --gradle-version 8.2
-
       - name: Build APK debug
         run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
-
       - uses: actions/upload-artifact@v4
         with:
           name: LinuxSHKing-debug-apk
